@@ -1,206 +1,197 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IRON FORCE | Premium Gym</title>
+<title>ICESUPER Demo</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
-body {
-  background: #090909;
-  color: white;
-  overflow-x: hidden;
+body{
+  background:#0f1020;
+  color:white;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 8%;
-  background: #101010;
+.container{
+  display:flex;
+  min-height:100vh;
 }
 
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  color: #ff3131;
+.demo{
+  width:70%;
+  background:#111;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 28px;
-  transition: .3s;
+iframe{
+  width:100%;
+  height:100vh;
+  border:none;
 }
 
-nav a:hover {
-  color: #ff3131;
+.right{
+  width:30%;
+  padding:30px 22px;
+  background:linear-gradient(180deg,#181a35,#0b0c18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
-.hero {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 60px 8%;
-  gap: 30px;
-  background: radial-gradient(circle at 75% 50%, #3b1010, #090909 55%);
+.box{
+  width:100%;
+  background:rgba(10,10,10,.92);
+  border:1px solid #d4af37;
+  border-radius:22px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 0 35px rgba(212,175,55,.35);
 }
 
-.hero-text {
-  max-width: 550px;
+.badge{
+  display:inline-block;
+  background:#d4af37;
+  color:#111;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:800;
+  margin-bottom:16px;
 }
 
-.hero h1 {
-  font-size: clamp(45px, 7vw, 85px);
-  line-height: 1;
-  font-weight: 900;
+h1{
+  font-size:32px;
+  color:#ffd86b;
+  margin-bottom:10px;
+  text-transform:uppercase;
 }
 
-.hero h1 span {
-  color: #ff3131;
+.sub{
+  font-size:17px;
+  line-height:1.5;
+  margin-bottom:22px;
+  color:#eee;
 }
 
-.hero p {
-  color: #aaa;
-  margin: 25px 0;
-  line-height: 1.7;
+.features{
+  display:grid;
+  gap:12px;
+  margin:22px 0;
 }
 
-.btn {
-  display: inline-block;
-  background: #ff3131;
-  padding: 16px 32px;
-  color: white;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 8px 25px #ff313155;
-  transition: .3s;
+.feature{
+  background:linear-gradient(90deg,#1b1b1b,#2b2208);
+  border:1px solid rgba(212,175,55,.6);
+  padding:14px;
+  border-radius:14px;
+  font-size:17px;
+  font-weight:700;
 }
 
-.btn:hover {
-  transform: translateY(-6px) scale(1.05);
-  box-shadow: 0 15px 35px #ff313177;
+.feature span{
+  color:#ffd86b;
 }
 
-.hero-image {
-  width: min(440px, 100%);
-  height: 440px;
-  border-radius: 30px;
-  background:
-    linear-gradient(145deg, #531515, #171717);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: perspective(900px) rotateY(-12deg);
-  box-shadow: 20px 25px 50px #000;
-  transition: .5s;
+.website-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  font-size:14px;
+  font-weight:bold;
 }
 
-.hero-image:hover {
-  transform: perspective(900px) rotateY(0deg) scale(1.04);
+.website-row a{
+  text-decoration:none;
 }
 
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 30px;
+.website{
+  color:#25D366;
 }
 
-section {
-  padding: 80px 8%;
+.whatsapp-small{
+  color:#ffd86b;
 }
 
-.heading {
-  text-align: center;
-  font-size: 40px;
-  margin-bottom: 45px;
+.cta{
+  display:block;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  padding:17px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:900;
+  margin-top:22px;
+  box-shadow:0 8px 18px rgba(37,211,102,.35);
+  transition:.3s;
 }
 
-.heading span {
-  color: #ff3131;
+.cta:hover{
+  transform:scale(1.03);
+  background:#1ebe5d;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 30px;
+.trust{
+  margin-top:16px;
+  color:#ccc;
+  font-size:14px;
+  line-height:1.5;
 }
 
-.card {
-  background: linear-gradient(145deg, #202020, #101010);
-  border: 1px solid #333;
-  border-radius: 18px;
-  padding: 30px;
-  text-align: center;
-  transition: .4s;
-  transform-style: preserve-3d;
-  box-shadow: 0 15px 25px #0008;
+.footer{
+  margin-top:18px;
+  font-size:12px;
+  color:#aaa;
+  line-height:1.5;
 }
 
-.card:hover {
-  transform: perspective(800px) rotateX(7deg)
-             rotateY(-7deg) translateY(-12px);
-  border-color: #ff3131;
-  box-shadow: 0 20px 40px #ff313133;
-}
-
-.card h2 {
-  color: #ff3131;
-  margin-bottom: 15px;
-}
-
-.card p {
-  color: #aaa;
-  line-height: 1.6;
-}
-
-.pricing {
-  background: #111;
-}
-
-.price {
-  font-size: 35px;
-  color: #ff3131;
-  margin: 20px 0;
-  font-weight: bold;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #777;
-  background: #050505;
-}
-
-@media(max-width: 750px) {
-  header {
-    flex-direction: column;
-    gap: 20px;
+@media(max-width:768px){
+  .container{
+    flex-direction:column;
   }
 
-  nav a {
-    margin: 0 7px;
-    font-size: 13px;
+  .demo,
+  .right{
+    width:100%;
   }
 
-  .hero {
-    flex-direction: column;
-    text-align: center;
+  iframe{
+    height:500px;
   }
 
-  .hero-image {
-    height: 320px;
+  .right{
+    padding:20px;
+  }
+}
+
+@media(max-width:480px){
+  h1{
+    font-size:26px;
+  }
+
+  .sub{
+    font-size:16px;
+  }
+
+  .feature{
+    font-size:16px;
+    padding:12px;
+  }
+
+  .cta{
+    font-size:18px;
+    padding:15px;
+  }
+
+  .website-row{
+    flex-direction:column;
+    gap:8px;
   }
 }
 </style>
@@ -208,90 +199,74 @@ footer {
 
 <body>
 
-<header>
-  <div class="logo">IRON FORCE</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#programs">Programs</a>
-    <a href="#pricing">Pricing</a>
-  </nav>
-</header>
+<div class="container">
 
-<div class="hero" id="home">
-  <div class="hero-text">
-    <h1>BUILD YOUR<br><span>STRONGEST</span><br>SELF.</h1>
-    <p>
-      Train harder. Get stronger. Become unstoppable.
-      Join the ultimate fitness experience.
-    </p>
-    <a href="#pricing" class="btn">JOIN NOW →</a>
+  <div class="demo">
+    <iframe src="https://icesuper.info/"></iframe>
   </div>
 
-  <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900"
-         alt="Gym interior">
+  <div class="right">
+    <div class="box">
+
+      <div class="badge">ICESUPER OFFICIAL</div>
+
+      <h1>ICESUPER WHITELABEL &amp; MASTER AVAILABLE</h1>
+
+      <p class="sub">
+        Get your Icesuper Whitelabel and Master Panel
+        in the cheapest rate.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          Whitelabel: <span>Available Now</span>
+        </div>
+
+        <div class="feature">
+          Master Panel: <span>Available Now</span>
+        </div>
+
+        <div class="feature">
+          Cheapest Rate: <span>Best Price</span>
+        </div>
+
+        <div class="feature">
+          Website: <span>icesuper.info</span>
+        </div>
+      </div>
+
+      <div class="website-row">
+        <a class="website" href="https://icesuper.info/" target="_blank">
+          🌐 icesuper.info
+        </a>
+
+        <a class="whatsapp-small" href="https://wa.me/+447767775396" target="_blank">
+          💬 WhatsApp
+        </a>
+      </div>
+
+      <a class="cta"
+         href="https://wa.me/+447767775396?text=Hello%20I%20want%20Icesuper%20Whitelabel%20or%20Master"
+         target="_blank">
+        📲 WhatsApp Now
+      </a>
+
+      <p class="trust">
+        ✅ Check our website on left side<br>
+        ✅ Direct WhatsApp support<br>
+        ✅ Cheapest rate available<br>
+        📞 +447767775396
+      </p>
+
+      <div class="footer">
+        Icesuper Whitelabel &amp; Master Available | Contact on WhatsApp
+      </div>
+
+    </div>
   </div>
+
 </div>
-
-<section id="programs">
-  <h2 class="heading">OUR <span>PROGRAMS</span></h2>
-
-  <div class="cards">
-    <div class="card">
-      <h2>💪 Strength</h2>
-      <p>Build muscle and develop incredible strength.</p>
-    </div>
-
-    <div class="card">
-      <h2>🔥 Fat Loss</h2>
-      <p>Burn calories and transform your body.</p>
-    </div>
-
-    <div class="card">
-      <h2>⚡ Cardio</h2>
-      <p>Improve endurance and boost your energy.</p>
-    </div>
-
-    <div class="card">
-      <h2>🏋️ Personal Training</h2>
-      <p>Get expert coaching and personalized plans.</p>
-    </div>
-  </div>
-</section>
-
-<section class="pricing" id="pricing">
-  <h2 class="heading">MEMBERSHIP <span>PLANS</span></h2>
-
-  <div class="cards">
-    <div class="card">
-      <h2>Basic</h2>
-      <div class="price">$29/mo</div>
-      <p>Gym access<br>Locker access<br>Basic equipment</p>
-      <br>
-      <a href="mailto:info@example.com" class="btn">Choose Plan</a>
-    </div>
-
-    <div class="card">
-      <h2>Premium</h2>
-      <div class="price">$59/mo</div>
-      <p>All Basic features<br>Personal trainer<br>Group classes</p>
-      <br>
-      <a href="mailto:info@example.com" class="btn">Choose Plan</a>
-    </div>
-
-    <div class="card">
-      <h2>Elite</h2>
-      <div class="price">$99/mo</div>
-      <p>All Premium features<br>VIP access<br>Nutrition coaching</p>
-      <br>
-      <a href="mailto:info@example.com" class="btn">Choose Plan</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 IRON FORCE GYM | TRAIN HARD. STAY STRONG.
-</footer>
 
 </body>
 </html>
+```
